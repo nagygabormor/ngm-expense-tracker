@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enable Banking Callback</title>
+</head>
+<body>
+  <h1>Enable Banking Callback</h1>
+
+  <p>If authorization was successful, your authorization code is shown below.</p>
+
+  <pre id="output"></pre>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    const code = params.get("code");
+    const state = params.get("state");
+    const error = params.get("error");
+    const errorDescription = params.get("error_description");
+
+    document.getElementById("output").textContent = JSON.stringify({
+      code,
+      state,
+      error,
+      errorDescription,
+      fullUrl: window.location.href
+    }, null, 2);
+  </script>
+</body>
+</html>
